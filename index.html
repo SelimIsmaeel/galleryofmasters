@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Masterpiece Gallery | Art Exhibition Wall</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 40px;
+      background-color: #fff;
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    }
+    /* title */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .page-header h1 {
+      font-weight: 400;
+      font-size: 2.2rem;
+      letter-spacing: -0.5px;
+      color: #000000;
+      padding-bottom: 10px;
+       font-family: "Fraunces", serif;
+      /* font-family: 'Playfair Display', 'Georgia', serif; */
+    }
+    .page-header p{
+      font-family: "Libre Baskerville", serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #7D7D7D;
+      line-height: 100%;
+      letter-spacing: 2.57px;
+    }
+    /* ---------- MAIN CONTAINER (flex row: 4 columns) ---------- */
+    .main-container {
+      margin: 50px 0;
+      /* margin-top: 50px;
+      margin-bottom: 60px; */
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 100vh;
+      gap: 40px;
+    }
+
+    /* each column = row-section (vertical flex) */
+    .row-section {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      gap: 40px;
+    }
+
+    .row-section img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* image wrapper — relative for overlay text */
+    .img-box {
+      position: relative;
+      background-color: #ddd;
+      object-fit: cover;
+    }
+
+    
+  
+    /* ----- elegant overlay text (bottom-left) ----- */
+    .overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 24px;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+      padding-right: 20px;
+      padding: 6px 16px 8px 0;
+    }
+
+    .overlay h3 {
+      font-size: 24px;
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-family: "Libre Baskerville", serif;  
+       /* Libre Baskerville */
+    }
+
+    .overlay p {
+      font-size: 13px;
+      font-weight: 400;
+      font-family: "Libre Baskerville", serif; /* Libre Baskerville */
+    }
+
+  
+
+    /* make sure text sits above pseudo-element */
+    .overlay {
+      z-index: 3;
+    }
+    hr{
+      background-color: #E5E5E5;
+      /* padding: 1px 0; */
+      height: 1px;
+      border: none;
+      /* height: 2px; */
+    }
+    /* responsive design — for tablets and smaller screens */
+    @media (max-width: 1100px) {
+      body {
+        margin: 0 24px;
+      }
+      .main-container {
+        gap: 28px;
+        margin-top: 40px;
+      }
+      .row-section {
+        gap: 28px;
+      }
+      .overlay h3 {
+        font-size: 1rem;
+      }
+      .overlay p {
+        font-size: 0.75rem;
+      }
+      .overlay {
+        bottom: 20px;
+        left: 16px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      body {
+        margin: 0 16px;
+      }
+      .main-container {
+        flex-wrap: wrap;        /* columns wrap into rows on narrow screens */
+        gap: 32px;
+      }
+      .row-section {
+        flex: 1 1 280px;       /* each column becomes min 280px, flexible */
+        min-width: 240px;
+      }
+      .overlay h3 {
+        font-size: 0.9rem;
+        
+      }
+    }
+
+    @media (max-width: 580px) {
+      .main-container {
+        flex-direction: column;
+        gap: 40px;
+      }
+      .row-section {
+        gap: 30px;
+      }
+      body {
+        margin: 0 20px;
+      }
+      .overlay {
+        bottom: 18px;
+        left: 14px;
+      }
+    }
+
+    
+    @media (max-width: 680px) {
+      .page-header h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1> gallery of masters. </h1>
+  <p>START SLIDESHOW</p>
+</div>
+<hr>
+<main class="main-container">
+  <!-- Row 1 / column 1 (first vertical group) -->
+  <section class="row-section">
+    <div class="img-box">
+       <!-- <img style={{ height: "250px" }} src="src\images\Starry_night.png" alt="Starry Night" /> -->
+      <img style="height: 250px;" src="Starry_night.png" >
+      <div class="overlay">
+        <h3>Starry Night</h3>
+        <p>Vincent Van Gogh</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "340px" }} src="src\images\storm.png" alt="The Storm on the Seam of Galilee" /> -->
+      <img style="height: 340px;" src="storm.png" >
+      <div class="overlay">
+        <h3>The Storm on the Sea of Galilee</h3>
+        <p>Rembrandt</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "420px" }} src="src\images\Ermine.png" alt=" Lady with an Ermin" /> -->
+      <img style="height: 420px;" src="Ermine.png" >
+      <div class="overlay">
+        <h3>Lady with an Ermine</h3>
+        <p>Leonardo da Vinci</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "260px" }} src="src\images\red_vest.png" alt=" The Boy in the Red Vest" /> -->
+      <img style="height: 260px;" src="red_vest.png" >
+      <div class="overlay">
+        <h3>The Boy in the Red Vest</h3>
+        <p>Edward Hopper</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 2 / column 2 -->
+  <section class="row-section">
+    <div class="img-box">
+      <!-- <img style="height: 400px;" src="src/images/Girl.png"> -->
+       <img style="height: 400px;" src="Girl.png">
+      <div class="overlay">
+        <h3>Girl with a Pearl Earring</h3>
+        <p>Johannes Vermeer</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "280px" }} src="src\images\wave_off.png" alt="The Great Wave off Kanagawa" /> -->
+      <img style="height: 280px;" src="wave_off.png" >
+      <div class="overlay">
+        <h3>The Great Wave off Kanagawa</h3>
+        <p>Hokusai</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+                <!-- <img style={{ height: "260px" }} src="src\images\night_cafe.png" alt="The Night Cafe" /> -->
+      <img style="height: 260px;" src="night_cafe.png"  >
+      <div class="overlay">
+        <h3>The Night Cafe</h3>
+        <p>Vincent van Gogh</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "330px" }} src="src\images\arnolfini.png" alt="Arnolfini Portrait" /> -->
+      <img style="height: 330px;" src="arnolfini.png" >
+      <div class="overlay">
+        <h3>Arnolfini Portrait</h3>
+        <p>Jan van Eyck</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3 / column 3 -->
+  <section class="row-section">
+    <div class="img-box">
+      <!-- <img style={{ height: "285px" }} src="src\images\Guernica.png" alt="Guernica" /> -->
+      <img style="height: 285px;" src="Guernica.png" >
+      <div class="overlay">
+        <h3>Guernica</h3>
+        <p>Pablo Picasso</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "500px" }} src="src\images\Van_Gogh.png" alt="Van Goph self-portrait" /> -->
+      <img style="height: 500px;" src="Van_Gogh.png" >
+      <div class="overlay">
+        <h3>Van Gogh self-portrait</h3>
+        <p>Vincent Van Gogh</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "525px" }} src="src\images\mona_lisa.png" alt="Mona Lisa" /> -->
+      <img style="height: 525px;" src="mona_lisa.png" >
+      <div class="overlay">
+        <h3>Mona Lisa</h3>
+        <p>Leonardo da Vinci</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 4 / column 4 (fourth vertical section) -->
+  <section class="row-section">
+    <div class="img-box">
+      <!-- <img style={{ height: "250px" }} src="src\images\penitent.png" alt="Penitent Magdalene" /> -->
+      <img style="height: 250px;" src="penitent.png"  >
+      <div class="overlay">
+        <h3>Penitent Magdalene</h3>
+        <p>Artemisia Gentileschi</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+        <!-- <img style={{ height: "250px" }} src="src\images\Gypsy.png" alt="The Sleeping Gypsy" /> -->
+      <img style="height: 250px;" src="Gypsy.png" >
+      <div class="overlay">
+        <h3>The Sleeping Gypsy</h3>
+        <p>Henri Rousseau</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "430px" }} src="src\images\apples.png" alt="The Basket of Apples" /> -->
+      <img style="height: 430px;" src="apples.png"  >
+      <div class="overlay">
+        <h3>The Basket of Apples</h3>
+        <p>Paul Cezanne</p>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <!-- <img style={{ height: "340px" }} src="src\images\the_swing.png" alt="The Swing" /> -->
+      <img style="height: 340px;" src="the_swing.png"  >
+      <div class="overlay">
+        <h3>The Swing</h3>
+        <p>Jean-Honore Fragonard</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
